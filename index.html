@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapVault — Dashboard Penerima Hasil Foto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <circle cx="9" cy="9" r="2"></circle>
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">SnapVault</span>
+            <span class="brand-sub">Receiver Hub</span>
+          </div>
+        </div>
+
+        <nav class="nav-group" aria-label="Navigasi Utama">
+          <span class="nav-label">Workspace</span>
+          <button class="nav-item active" data-view="gallery" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>Semua Hasil</span>
+            <span class="nav-badge" id="sidebarCount">0</span>
+          </button>
+
+          <button class="nav-item" data-view="integration" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <span>Integrasi API</span>
+          </button>
+        </nav>
+
+        <div class="nav-group">
+          <span class="nav-label">Pengaturan Sinkron</span>
+          <div class="sidebar-card">
+            <div class="sidebar-card-row">
+              <span class="sidebar-card-title">Auto-Refresh (5d)</span>
+              <label class="switch">
+                <input type="checkbox" id="autoRefreshToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <p class="sidebar-card-desc">Pantau foto masuk dari web secara otomatis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="status-pill" id="serverStatusPill">
+          <span class="status-indicator"></span>
+          <span id="serverStatusText">Endpoint Aktif</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-root">SnapVault</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current" id="pageTitle">Semua Hasil</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Cari nama file atau layout..." />
+          </div>
+
+          <button class="btn btn-secondary" id="refreshBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span>Refresh</span>
+          </button>
+
+          <label class="btn btn-primary upload-trigger">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Test Upload</span>
+            <input type="file" id="testUploadInput" accept="image/png,image/jpeg,image/webp" hidden />
+          </label>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- View: Gallery -->
+        <section id="viewGallery" class="view-section active">
+          <!-- KPI Row -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Foto Masuk</span>
+              <span class="kpi-value" id="kpiTotal">0</span>
+              <span class="kpi-meta">Tersimpan di folder uploads</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Kapasitas Terpakai</span>
+              <span class="kpi-value" id="kpiSize">0 KB</span>
+              <span class="kpi-meta">Akumulasi file gambar</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Layout Terpopuler</span>
+              <span class="kpi-value" id="kpiTopLayout">-</span>
+              <span class="kpi-meta">Berdasarkan kiriman masuk</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Terakhir Diterima</span>
+              <span class="kpi-value kpi-value-sm" id="kpiLastTime">Belum ada</span>
+              <span class="kpi-meta" id="kpiEndpointHost">POST /api/upload</span>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="toolbar">
+            <div class="filter-pills" id="layoutFilters">
+              <button class="pill active" data-layout="all" type="button">Semua</button>
+              <button class="pill" data-layout="strip" type="button">Strip</button>
+              <button class="pill" data-layout="grid" type="button">Grid</button>
+              <button class="pill" data-layout="single" type="button">Single</button>
+            </div>
+            <span class="result-count" id="resultCount">Menampilkan 0 hasil</span>
+          </div>
+
+          <!-- Photo Grid -->
+          <div class="photo-grid" id="photoGrid"></div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+            </div>
+            <h3>Belum ada hasil foto yang masuk</h3>
+            <p>Kirim gambar dari web SnapBooth ke endpoint <code>POST /api/upload</code> atau klik tombol <strong>Test Upload</strong> di kanan atas.</p>
+          </div>
+        </section>
+
+        <!-- View: Integration Guide -->
+        <section id="viewIntegration" class="view-section" hidden>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Endpoint Penerima Gambar</h2>
+                <p>Gunakan endpoint ini di web HTML/JS SnapBooth agar setiap hasil foto otomatis terkirim ke dashboard ini.</p>
+              </div>
+              <button class="btn btn-secondary" id="copyEndpointBtn" type="button">Salin URL</button>
+            </div>
+            <div class="code-line">
+              <span class="method-badge">POST</span>
+              <code id="endpointUrlDisplay">http://localhost:8080/api/upload</code>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Snippet Integrasi untuk SnapBooth (app.js)</h2>
+                <p>Tempel fungsi ini di web HTML/JS pengirim untuk mengirim hasil <code>stripCanvas</code> ke dashboard.</p>
+              </div>
+              <button class="btn btn-secondary" id="copySnippetBtn" type="button">Salin Kode</button>
+            </div>
+            <pre class="code-block"><code id="integrationSnippet"></code></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalFilename">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalFilename">preview.png</h3>
+          <span class="modal-meta" id="modalMeta">-</span>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImage" src="" alt="Preview hasil foto" />
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-primary" id="modalDownloadBtn" href="#" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download Foto</span>
+        </a>
+        <button class="btn btn-danger" id="modalDeleteBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          <span>Hapus</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
