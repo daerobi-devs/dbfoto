@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent
 UPLOADS_DIR = BASE_DIR / "uploads"
 METADATA_FILE = UPLOADS_DIR / "metadata.json"
 HOST = os.environ.get("DASHBOARD_HOST", "0.0.0.0")
-PORT = int(os.environ.get("DASHBOARD_PORT", "8080"))
+PORT = int(os.environ.get("DASHBOARD_PORT") or os.environ.get("PORT") or "8000")
 API_KEY = os.environ.get("DASHBOARD_API_KEY", "").strip()
 
 DATA_LOCK = threading.Lock()
